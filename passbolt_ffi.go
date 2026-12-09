@@ -452,6 +452,15 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_func_openpgp_engine()
+		})
+		if checksum != 33252 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_func_openpgp_engine: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_func_secret_entropy()
 		})
 		if checksum != 45641 {
@@ -877,7 +886,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_list_resource_views()
 		})
-		if checksum != 11201 {
+		if checksum != 30430 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_list_resource_views: UniFFI API checksum mismatch")
 		}
@@ -1489,7 +1498,7 @@ func uniffiCheckChecksums() {
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_list_resource_views()
 		})
-		if checksum != 47359 {
+		if checksum != 45327 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_list_resource_views: UniFFI API checksum mismatch")
 		}
@@ -2143,8 +2152,9 @@ type asyncPassboltClientInterface interface {
 	// The resource types of the server.
 	ListResourceTypes() ([]ResourceType, error)
 	// Resources with their v5 metadata decrypted, searched by their decrypted name; their
-	// secrets too with `with_secrets`. One that does not decrypt has an `error`.
-	listResourceViews(search *string, withSecrets bool) ([]ResourceView, error)
+	// secrets too with `with_secrets`, else their `password` is null. `favorites_only` and
+	// `owned_by_me` filter as in `list_resources`. One that does not decrypt has an `error`.
+	listResourceViews(search *string, withSecrets bool, favoritesOnly bool, ownedByMe bool) ([]ResourceView, error)
 	// List resources with optional search and filters.
 	listResources(search *string, favoritesOnly bool, ownedByMe bool) ([]Resource, error)
 	// List all users.
@@ -3810,8 +3820,9 @@ func (_self *asyncPassboltClient) ListResourceTypes() ([]ResourceType, error) {
 }
 
 // Resources with their v5 metadata decrypted, searched by their decrypted name; their
-// secrets too with `with_secrets`. One that does not decrypt has an `error`.
-func (_self *asyncPassboltClient) listResourceViews(search *string, withSecrets bool) ([]ResourceView, error) {
+// secrets too with `with_secrets`, else their `password` is null. `favorites_only` and
+// `owned_by_me` filter as in `list_resources`. One that does not decrypt has an `error`.
+func (_self *asyncPassboltClient) listResourceViews(search *string, withSecrets bool, favoritesOnly bool, ownedByMe bool) ([]ResourceView, error) {
 	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
 	defer _self.ffiObject.decrementPointer()
 	res, err := uniffiRustCallAsync[PassboltError](
@@ -3828,7 +3839,7 @@ func (_self *asyncPassboltClient) listResourceViews(search *string, withSecrets 
 			return ffiConverterSequenceResourceViewINSTANCE.Lift(ffi)
 		},
 		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_list_resource_views(
-			_pointer, ffiConverterOptionalStringINSTANCE.Lower(search), ffiConverterBoolINSTANCE.Lower(withSecrets)),
+			_pointer, ffiConverterOptionalStringINSTANCE.Lower(search), ffiConverterBoolINSTANCE.Lower(withSecrets), ffiConverterBoolINSTANCE.Lower(favoritesOnly), ffiConverterBoolINSTANCE.Lower(ownedByMe)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
@@ -4742,8 +4753,9 @@ type passboltClientInterface interface {
 	// The resource types of the server.
 	ListResourceTypes() ([]ResourceType, error)
 	// Resources with their v5 metadata decrypted, searched by their decrypted name; their
-	// secrets too with `with_secrets`. One that does not decrypt has an `error`.
-	listResourceViews(search *string, withSecrets bool) ([]ResourceView, error)
+	// secrets too with `with_secrets`, else their `password` is null. `favorites_only` and
+	// `owned_by_me` filter as in `list_resources`. One that does not decrypt has an `error`.
+	listResourceViews(search *string, withSecrets bool, favoritesOnly bool, ownedByMe bool) ([]ResourceView, error)
 	// List resources with optional search and filters.
 	listResources(search *string, favoritesOnly bool, ownedByMe bool) ([]Resource, error)
 	// List all users.
@@ -5561,14 +5573,15 @@ func (_self *PassboltClient) ListResourceTypes() ([]ResourceType, error) {
 }
 
 // Resources with their v5 metadata decrypted, searched by their decrypted name; their
-// secrets too with `with_secrets`. One that does not decrypt has an `error`.
-func (_self *PassboltClient) listResourceViews(search *string, withSecrets bool) ([]ResourceView, error) {
+// secrets too with `with_secrets`, else their `password` is null. `favorites_only` and
+// `owned_by_me` filter as in `list_resources`. One that does not decrypt has an `error`.
+func (_self *PassboltClient) listResourceViews(search *string, withSecrets bool, favoritesOnly bool, ownedByMe bool) ([]ResourceView, error) {
 	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
 	defer _self.ffiObject.decrementPointer()
 	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
 		return goRustBuffer{
 			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_list_resource_views(
-				_pointer, ffiConverterOptionalStringINSTANCE.Lower(search), ffiConverterBoolINSTANCE.Lower(withSecrets), _uniffiStatus),
+				_pointer, ffiConverterOptionalStringINSTANCE.Lower(search), ffiConverterBoolINSTANCE.Lower(withSecrets), ffiConverterBoolINSTANCE.Lower(favoritesOnly), ffiConverterBoolINSTANCE.Lower(ownedByMe), _uniffiStatus),
 		}
 	})
 	if _uniffiErr != nil {
@@ -6292,46 +6305,6 @@ func (c ffiConverterFolder) Write(writer io.Writer, value Folder) {
 type ffiDestroyerFolder struct{}
 
 func (_ ffiDestroyerFolder) Destroy(value Folder) {
-	value.Destroy()
-}
-
-type FolderQuery struct {
-	Search *string
-}
-
-func (r *FolderQuery) Destroy() {
-	ffiDestroyerOptionalString{}.Destroy(r.Search)
-}
-
-type ffiConverterFolderQuery struct{}
-
-var ffiConverterFolderQueryINSTANCE = ffiConverterFolderQuery{}
-
-func (c ffiConverterFolderQuery) Lift(rb rustBufferI) FolderQuery {
-	return liftFromRustBuffer[FolderQuery](c, rb)
-}
-
-func (c ffiConverterFolderQuery) Read(reader io.Reader) FolderQuery {
-	return FolderQuery{
-		ffiConverterOptionalStringINSTANCE.Read(reader),
-	}
-}
-
-func (c ffiConverterFolderQuery) Lower(value FolderQuery) C.RustBuffer {
-	return lowerIntoRustBuffer[FolderQuery](c, value)
-}
-
-func (c ffiConverterFolderQuery) LowerExternal(value FolderQuery) externalCRustBuffer {
-	return rustBufferFromC(lowerIntoRustBuffer[FolderQuery](c, value))
-}
-
-func (c ffiConverterFolderQuery) Write(writer io.Writer, value FolderQuery) {
-	ffiConverterOptionalStringINSTANCE.Write(writer, value.Search)
-}
-
-type ffiDestroyerFolderQuery struct{}
-
-func (_ ffiDestroyerFolderQuery) Destroy(value FolderQuery) {
 	value.Destroy()
 }
 
@@ -7141,7 +7114,7 @@ type PasswordGeneratorSettings struct {
 	MaskChar2 bool
 	// `'`, `"` and the backtick
 	MaskChar3 bool
-	// `/ \ _ -`
+	// `/`, `_`, `-` and the backslash
 	MaskChar4 bool
 	// `< * + ! ? =`
 	MaskChar5 bool
@@ -7379,8 +7352,9 @@ type Resource struct {
 	Personal       *bool
 	Favorite       *Favorite
 	Secrets        []Secret
-	Permissions    []Permission
-	Expired        *string
+	// Empty in the lists, which do not fetch them: `get_resource_permissions` gives them.
+	Permissions []Permission
+	Expired     *string
 	// v5 only: PGP-armored encrypted metadata.
 	Metadata        *string
 	MetadataKeyID   *string
@@ -7571,54 +7545,6 @@ func (c ffiConverterResourceChanges) Write(writer io.Writer, value ResourceChang
 type ffiDestroyerResourceChanges struct{}
 
 func (_ ffiDestroyerResourceChanges) Destroy(value ResourceChanges) {
-	value.Destroy()
-}
-
-type ResourceQuery struct {
-	Search        *string
-	FavoritesOnly bool
-	OwnedByMe     bool
-}
-
-func (r *ResourceQuery) Destroy() {
-	ffiDestroyerOptionalString{}.Destroy(r.Search)
-	ffiDestroyerBool{}.Destroy(r.FavoritesOnly)
-	ffiDestroyerBool{}.Destroy(r.OwnedByMe)
-}
-
-type ffiConverterResourceQuery struct{}
-
-var ffiConverterResourceQueryINSTANCE = ffiConverterResourceQuery{}
-
-func (c ffiConverterResourceQuery) Lift(rb rustBufferI) ResourceQuery {
-	return liftFromRustBuffer[ResourceQuery](c, rb)
-}
-
-func (c ffiConverterResourceQuery) Read(reader io.Reader) ResourceQuery {
-	return ResourceQuery{
-		ffiConverterOptionalStringINSTANCE.Read(reader),
-		ffiConverterBoolINSTANCE.Read(reader),
-		ffiConverterBoolINSTANCE.Read(reader),
-	}
-}
-
-func (c ffiConverterResourceQuery) Lower(value ResourceQuery) C.RustBuffer {
-	return lowerIntoRustBuffer[ResourceQuery](c, value)
-}
-
-func (c ffiConverterResourceQuery) LowerExternal(value ResourceQuery) externalCRustBuffer {
-	return rustBufferFromC(lowerIntoRustBuffer[ResourceQuery](c, value))
-}
-
-func (c ffiConverterResourceQuery) Write(writer io.Writer, value ResourceQuery) {
-	ffiConverterOptionalStringINSTANCE.Write(writer, value.Search)
-	ffiConverterBoolINSTANCE.Write(writer, value.FavoritesOnly)
-	ffiConverterBoolINSTANCE.Write(writer, value.OwnedByMe)
-}
-
-type ffiDestroyerResourceQuery struct{}
-
-func (_ ffiDestroyerResourceQuery) Destroy(value ResourceQuery) {
 	value.Destroy()
 }
 
@@ -8278,54 +8204,6 @@ func (_ ffiDestroyerUserProfile) Destroy(value UserProfile) {
 	value.Destroy()
 }
 
-type UserQuery struct {
-	Search    *string
-	GroupID   *string
-	AdminOnly bool
-}
-
-func (r *UserQuery) Destroy() {
-	ffiDestroyerOptionalString{}.Destroy(r.Search)
-	ffiDestroyerOptionalString{}.Destroy(r.GroupID)
-	ffiDestroyerBool{}.Destroy(r.AdminOnly)
-}
-
-type ffiConverterUserQuery struct{}
-
-var ffiConverterUserQueryINSTANCE = ffiConverterUserQuery{}
-
-func (c ffiConverterUserQuery) Lift(rb rustBufferI) UserQuery {
-	return liftFromRustBuffer[UserQuery](c, rb)
-}
-
-func (c ffiConverterUserQuery) Read(reader io.Reader) UserQuery {
-	return UserQuery{
-		ffiConverterOptionalStringINSTANCE.Read(reader),
-		ffiConverterOptionalStringINSTANCE.Read(reader),
-		ffiConverterBoolINSTANCE.Read(reader),
-	}
-}
-
-func (c ffiConverterUserQuery) Lower(value UserQuery) C.RustBuffer {
-	return lowerIntoRustBuffer[UserQuery](c, value)
-}
-
-func (c ffiConverterUserQuery) LowerExternal(value UserQuery) externalCRustBuffer {
-	return rustBufferFromC(lowerIntoRustBuffer[UserQuery](c, value))
-}
-
-func (c ffiConverterUserQuery) Write(writer io.Writer, value UserQuery) {
-	ffiConverterOptionalStringINSTANCE.Write(writer, value.Search)
-	ffiConverterOptionalStringINSTANCE.Write(writer, value.GroupID)
-	ffiConverterBoolINSTANCE.Write(writer, value.AdminOnly)
-}
-
-type ffiDestroyerUserQuery struct{}
-
-func (_ ffiDestroyerUserQuery) Destroy(value UserQuery) {
-	value.Destroy()
-}
-
 // What the generator makes by default.
 type GeneratorType uint
 
@@ -8394,6 +8272,7 @@ var ErrPassboltErrorAPI = fmt.Errorf("PassboltErrorApi")
 var ErrPassboltErrorNotFound = fmt.Errorf("PassboltErrorNotFound")
 var ErrPassboltErrorConfig = fmt.Errorf("PassboltErrorConfig")
 var ErrPassboltErrorInvalidArgument = fmt.Errorf("PassboltErrorInvalidArgument")
+var ErrPassboltErrorWrongPassphrase = fmt.Errorf("PassboltErrorWrongPassphrase")
 var ErrPassboltErrorOther = fmt.Errorf("PassboltErrorOther")
 
 // Variant structs
@@ -8600,6 +8479,36 @@ func (self PassboltErrorInvalidArgument) Is(target error) bool {
 	return target == ErrPassboltErrorInvalidArgument
 }
 
+// The passphrase does not unlock the private key: at login, or when a key is used.
+type PassboltErrorWrongPassphrase struct {
+	Reason string
+}
+
+// The passphrase does not unlock the private key: at login, or when a key is used.
+func NewPassboltErrorWrongPassphrase(
+	reason string,
+) *PassboltError {
+	return &PassboltError{err: &PassboltErrorWrongPassphrase{
+		Reason: reason}}
+}
+
+func (e PassboltErrorWrongPassphrase) destroy() {
+	ffiDestroyerString{}.Destroy(e.Reason)
+}
+
+func (err PassboltErrorWrongPassphrase) Error() string {
+	return fmt.Sprint("WrongPassphrase",
+		": ",
+
+		"Reason=",
+		err.Reason,
+	)
+}
+
+func (self PassboltErrorWrongPassphrase) Is(target error) bool {
+	return target == ErrPassboltErrorWrongPassphrase
+}
+
 type PassboltErrorOther struct {
 	Reason string
 }
@@ -8678,6 +8587,10 @@ func (c ffiConverterPassboltError) Read(reader io.Reader) *PassboltError {
 			Reason: ffiConverterStringINSTANCE.Read(reader),
 		}}
 	case 8:
+		return &PassboltError{&PassboltErrorWrongPassphrase{
+			Reason: ffiConverterStringINSTANCE.Read(reader),
+		}}
+	case 9:
 		return &PassboltError{&PassboltErrorOther{
 			Reason: ffiConverterStringINSTANCE.Read(reader),
 		}}
@@ -8710,8 +8623,11 @@ func (c ffiConverterPassboltError) Write(writer io.Writer, value *PassboltError)
 	case *PassboltErrorInvalidArgument:
 		writeInt32(writer, 7)
 		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
-	case *PassboltErrorOther:
+	case *PassboltErrorWrongPassphrase:
 		writeInt32(writer, 8)
+		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
+	case *PassboltErrorOther:
+		writeInt32(writer, 9)
 		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
 	default:
 		_ = variantValue
@@ -8736,6 +8652,8 @@ func (_ ffiDestroyerPassboltError) Destroy(value *PassboltError) {
 	case PassboltErrorConfig:
 		variantValue.destroy()
 	case PassboltErrorInvalidArgument:
+		variantValue.destroy()
+	case PassboltErrorWrongPassphrase:
 		variantValue.destroy()
 	case PassboltErrorOther:
 		variantValue.destroy()
@@ -10344,6 +10262,16 @@ func GetKeyFingerprint(privateKeyArmored string) (string, error) {
 	} else {
 		return ffiConverterStringINSTANCE.Lift(_uniffiRV), nil
 	}
+}
+
+// The name of the `OpenPGP` engine this library runs by default: `gopenpgp`, `openpgpjs` or
+// `rpgp`.
+func OpenpgpEngine() string {
+	return ffiConverterStringINSTANCE.Lift(rustCall(func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_func_openpgp_engine(_uniffiStatus),
+		}
+	}))
 }
 
 // The entropy of `secret` in bits, measured as the extension does: as a passphrase when it

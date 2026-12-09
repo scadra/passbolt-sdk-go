@@ -625,7 +625,7 @@ uint64_t uniffi_passbolt_ffi_fn_method_asyncpassboltclient_list_resource_types(v
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_ASYNCPASSBOLTCLIENT_LIST_RESOURCE_VIEWS
 #define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_ASYNCPASSBOLTCLIENT_LIST_RESOURCE_VIEWS
-uint64_t uniffi_passbolt_ffi_fn_method_asyncpassboltclient_list_resource_views(void* ptr, RustBuffer search, int8_t with_secrets
+uint64_t uniffi_passbolt_ffi_fn_method_asyncpassboltclient_list_resource_views(void* ptr, RustBuffer search, int8_t with_secrets, int8_t favorites_only, int8_t owned_by_me
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_ASYNCPASSBOLTCLIENT_LIST_RESOURCES
@@ -985,7 +985,7 @@ RustBuffer uniffi_passbolt_ffi_fn_method_passboltclient_list_resource_types(void
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_PASSBOLTCLIENT_LIST_RESOURCE_VIEWS
 #define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_PASSBOLTCLIENT_LIST_RESOURCE_VIEWS
-RustBuffer uniffi_passbolt_ffi_fn_method_passboltclient_list_resource_views(void* ptr, RustBuffer search, int8_t with_secrets, RustCallStatus *out_status
+RustBuffer uniffi_passbolt_ffi_fn_method_passboltclient_list_resource_views(void* ptr, RustBuffer search, int8_t with_secrets, int8_t favorites_only, int8_t owned_by_me, RustCallStatus *out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_METHOD_PASSBOLTCLIENT_LIST_RESOURCES
@@ -1142,6 +1142,12 @@ RustBuffer uniffi_passbolt_ffi_fn_func_generate_secret(RustBuffer policies, Rust
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_FUNC_GET_KEY_FINGERPRINT
 #define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_FUNC_GET_KEY_FINGERPRINT
 RustBuffer uniffi_passbolt_ffi_fn_func_get_key_fingerprint(RustBuffer private_key_armored, RustCallStatus *out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_FUNC_OPENPGP_ENGINE
+#define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_FUNC_OPENPGP_ENGINE
+RustBuffer uniffi_passbolt_ffi_fn_func_openpgp_engine(RustCallStatus *out_status
+    
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_FN_FUNC_SECRET_ENTROPY
@@ -1485,6 +1491,12 @@ uint16_t uniffi_passbolt_ffi_checksum_func_generate_secret(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_CHECKSUM_FUNC_GET_KEY_FINGERPRINT
 #define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_CHECKSUM_FUNC_GET_KEY_FINGERPRINT
 uint16_t uniffi_passbolt_ffi_checksum_func_get_key_fingerprint(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_CHECKSUM_FUNC_OPENPGP_ENGINE
+#define UNIFFI_FFIDEF_UNIFFI_PASSBOLT_FFI_CHECKSUM_FUNC_OPENPGP_ENGINE
+uint16_t uniffi_passbolt_ffi_checksum_func_openpgp_engine(void
     
 );
 #endif
