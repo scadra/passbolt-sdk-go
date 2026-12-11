@@ -497,6 +497,15 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_authenticate_with_passkey()
+		})
+		if checksum != 7664 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_authenticate_with_passkey: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_base_url()
 		})
 		if checksum != 9342 {
@@ -691,6 +700,15 @@ func uniffiCheckChecksums() {
 		if checksum != 7508 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_delete_user_with_transfer: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_find_passkeys_for_request()
+		})
+		if checksum != 51673 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_find_passkeys_for_request: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -947,6 +965,42 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkey_settings()
+		})
+		if checksum != 42377 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkey_settings: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkey_verification_preference()
+		})
+		if checksum != 59169 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkey_verification_preference: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkeys_available()
+		})
+		if checksum != 9607 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_passkeys_available: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_register_passkey()
+		})
+		if checksum != 41747 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_register_passkey: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_remove_favorite()
 		})
 		if checksum != 36149 {
@@ -1015,6 +1069,15 @@ func uniffiCheckChecksums() {
 		if checksum != 2246 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_search_aros: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_set_passkey_verification_preference()
+		})
+		if checksum != 34998 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_asyncpassboltclient_set_passkey_verification_preference: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -1105,6 +1168,15 @@ func uniffiCheckChecksums() {
 		if checksum != 41512 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_add_tag_to_resource: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_authenticate_with_passkey()
+		})
+		if checksum != 63922 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_authenticate_with_passkey: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -1303,6 +1375,15 @@ func uniffiCheckChecksums() {
 		if checksum != 26660 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_delete_user_with_transfer: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_find_passkeys_for_request()
+		})
+		if checksum != 64185 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_find_passkeys_for_request: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -1559,6 +1640,42 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_passkey_settings()
+		})
+		if checksum != 48003 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_passkey_settings: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_passkey_verification_preference()
+		})
+		if checksum != 37666 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_passkey_verification_preference: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_passkeys_available()
+		})
+		if checksum != 45455 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_passkeys_available: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_register_passkey()
+		})
+		if checksum != 30047 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_register_passkey: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_remove_favorite()
 		})
 		if checksum != 1199 {
@@ -1627,6 +1744,15 @@ func uniffiCheckChecksums() {
 		if checksum != 20833 {
 			// If this happens try cleaning and rebuilding your project
 			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_search_aros: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_passbolt_ffi_checksum_method_passboltclient_set_passkey_verification_preference()
+		})
+		if checksum != 10920 {
+			// If this happens try cleaning and rebuilding your project
+			panic("passbolt_ffi: uniffi_passbolt_ffi_checksum_method_passboltclient_set_passkey_verification_preference: UniFFI API checksum mismatch")
 		}
 	}
 	{
@@ -2061,6 +2187,10 @@ type asyncPassboltClientInterface interface {
 	AddFavorite(resourceID string) (Favorite, error)
 	// Add a tag to a resource, keeping its other tags; returns the resource's tags.
 	AddTagToResource(resourceID string, slug string) ([]Tag, error)
+	// Sign in to the website at `origin` with a passkey, from the
+	// `PublicKeyCredentialRequestOptionsJSON` it gave `navigator.credentials.get()`.
+	// `resource_id`: the passkey the user chose, `None` for the only one.
+	AuthenticateWithPasskey(origin string, optionsJSON string, userVerified bool, resourceID *string) (PasskeyAuthentication, error)
 	// Get the server base URL.
 	BaseURL() string
 	// Check if the session is still valid.
@@ -2109,6 +2239,10 @@ type asyncPassboltClientInterface interface {
 	// Delete a user, giving what they alone own or manage to `successor_id`, a user or a
 	// group that already has access to it.
 	DeleteUserWithTransfer(id string, successorID string) error
+	// The passkeys of the user answering the `PublicKeyCredentialRequestOptionsJSON` of the
+	// website at `origin` (`https://example.com`), for the user to choose one. Without their
+	// secrets: the secret of a passkey is never disclosed.
+	FindPasskeysForRequest(origin string, optionsJSON string) ([]ResourceView, error)
 	// Get comments for a resource.
 	GetComments(resourceID string) ([]Comment, error)
 	// Get a single folder by ID.
@@ -2168,6 +2302,17 @@ type asyncPassboltClientInterface interface {
 	MoveFolder(id string, folderID *string) error
 	// Move a resource into a folder, or to the root without one.
 	MoveResource(id string, folderID *string) error
+	// The passkey settings of the organization: enabled, the user verification policy.
+	PasskeySettings() (PasskeySettings, error)
+	// How the user chose to be verified when a website requires it; `None` until they choose.
+	PasskeyVerificationPreference() (*VerificationPreference, error)
+	// Whether the server keeps passkeys: it lists their resource type.
+	PasskeysAvailable() (bool, error)
+	// Register a new passkey with the website at `origin`, from the
+	// `PublicKeyCredentialCreationOptionsJSON` it gave `navigator.credentials.create()`, and
+	// keep it as a personal passkey resource. `user_verified`: the user was verified for it
+	// (passphrase, biometrics); `name` of the resource, by default the site name.
+	RegisterPasskey(origin string, optionsJSON string, userVerified bool, name *string) (PasskeyRegistration, error)
 	// Remove a favorite.
 	RemoveFavorite(favoriteID string) error
 	// Rename a folder.
@@ -2184,6 +2329,9 @@ type asyncPassboltClientInterface interface {
 	SavePasswordPolicies(policies PasswordPolicies) (PasswordPolicies, error)
 	// Search for users and groups (AROs) for sharing.
 	SearchAros(search string) ([]Aro, error)
+	// Choose how the user is verified when a website requires it, when the organization lets
+	// users choose (`UserChoice`); an `Api` error 403 otherwise.
+	SetPasskeyVerificationPreference(preference VerificationPreference) error
 	// Replace all the tags of a resource; returns its tags.
 	SetResourceTags(resourceID string, slugs []string) ([]Tag, error)
 	// Share a folder, and with `with_content` the sub-folders and resources the user owns.
@@ -2326,6 +2474,44 @@ func (_self *asyncPassboltClient) AddTagToResource(resourceID string, slug strin
 		},
 		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_add_tag_to_resource(
 			_pointer, ffiConverterStringINSTANCE.Lower(resourceID), ffiConverterStringINSTANCE.Lower(slug)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Sign in to the website at `origin` with a passkey, from the
+// `PublicKeyCredentialRequestOptionsJSON` it gave `navigator.credentials.get()`.
+// `resource_id`: the passkey the user chose, `None` for the only one.
+func (_self *asyncPassboltClient) AuthenticateWithPasskey(origin string, optionsJSON string, userVerified bool, resourceID *string) (PasskeyAuthentication, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) rustBufferI {
+			res := C.ffi_passbolt_ffi_rust_future_complete_rust_buffer(handle, status)
+			return goRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi rustBufferI) PasskeyAuthentication {
+			return ffiConverterPasskeyAuthenticationINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_authenticate_with_passkey(
+			_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON), ffiConverterBoolINSTANCE.Lower(userVerified), ffiConverterOptionalStringINSTANCE.Lower(resourceID)),
 		// pollFn
 		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
 			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
@@ -3065,6 +3251,44 @@ func (_self *asyncPassboltClient) DeleteUserWithTransfer(id string, successorID 
 	}
 
 	return err
+}
+
+// The passkeys of the user answering the `PublicKeyCredentialRequestOptionsJSON` of the
+// website at `origin` (`https://example.com`), for the user to choose one. Without their
+// secrets: the secret of a passkey is never disclosed.
+func (_self *asyncPassboltClient) FindPasskeysForRequest(origin string, optionsJSON string) ([]ResourceView, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) rustBufferI {
+			res := C.ffi_passbolt_ffi_rust_future_complete_rust_buffer(handle, status)
+			return goRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi rustBufferI) []ResourceView {
+			return ffiConverterSequenceResourceViewINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_find_passkeys_for_request(
+			_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
 }
 
 // Get comments for a resource.
@@ -4062,6 +4286,151 @@ func (_self *asyncPassboltClient) MoveResource(id string, folderID *string) erro
 	return err
 }
 
+// The passkey settings of the organization: enabled, the user verification policy.
+func (_self *asyncPassboltClient) PasskeySettings() (PasskeySettings, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) rustBufferI {
+			res := C.ffi_passbolt_ffi_rust_future_complete_rust_buffer(handle, status)
+			return goRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi rustBufferI) PasskeySettings {
+			return ffiConverterPasskeySettingsINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_passkey_settings(
+			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// How the user chose to be verified when a website requires it; `None` until they choose.
+func (_self *asyncPassboltClient) PasskeyVerificationPreference() (*VerificationPreference, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) rustBufferI {
+			res := C.ffi_passbolt_ffi_rust_future_complete_rust_buffer(handle, status)
+			return goRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi rustBufferI) *VerificationPreference {
+			return ffiConverterOptionalVerificationPreferenceINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_passkey_verification_preference(
+			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Whether the server keeps passkeys: it lists their resource type.
+func (_self *asyncPassboltClient) PasskeysAvailable() (bool, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) C.int8_t {
+			res := C.ffi_passbolt_ffi_rust_future_complete_i8(handle, status)
+			return res
+		},
+		// liftFn
+		func(ffi C.int8_t) bool {
+			return ffiConverterBoolINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_passkeys_available(
+			_pointer),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_i8(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_i8(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
+// Register a new passkey with the website at `origin`, from the
+// `PublicKeyCredentialCreationOptionsJSON` it gave `navigator.credentials.create()`, and
+// keep it as a personal passkey resource. `user_verified`: the user was verified for it
+// (passphrase, biometrics); `name` of the resource, by default the site name.
+func (_self *asyncPassboltClient) RegisterPasskey(origin string, optionsJSON string, userVerified bool, name *string) (PasskeyRegistration, error) {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	res, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) rustBufferI {
+			res := C.ffi_passbolt_ffi_rust_future_complete_rust_buffer(handle, status)
+			return goRustBuffer{
+				inner: res,
+			}
+		},
+		// liftFn
+		func(ffi rustBufferI) PasskeyRegistration {
+			return ffiConverterPasskeyRegistrationINSTANCE.Lift(ffi)
+		},
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_register_passkey(
+			_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON), ffiConverterBoolINSTANCE.Lower(userVerified), ffiConverterOptionalStringINSTANCE.Lower(name)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_rust_buffer(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_rust_buffer(handle)
+		},
+	)
+
+	if err == nil {
+		return res, nil
+	}
+
+	return res, err
+}
+
 // Remove a favorite.
 func (_self *asyncPassboltClient) RemoveFavorite(favoriteID string) error {
 	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
@@ -4344,6 +4713,39 @@ func (_self *asyncPassboltClient) SearchAros(search string) ([]Aro, error) {
 	}
 
 	return res, err
+}
+
+// Choose how the user is verified when a website requires it, when the organization lets
+// users choose (`UserChoice`); an `Api` error 403 otherwise.
+func (_self *asyncPassboltClient) SetPasskeyVerificationPreference(preference VerificationPreference) error {
+	_pointer := _self.ffiObject.incrementPointer("*AsyncPassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_, err := uniffiRustCallAsync[PassboltError](
+		ffiConverterPassboltErrorINSTANCE,
+		// completeFn
+		func(handle C.uint64_t, status *C.RustCallStatus) struct{} {
+			C.ffi_passbolt_ffi_rust_future_complete_void(handle, status)
+			return struct{}{}
+		},
+		// liftFn
+		func(_ struct{}) struct{} { return struct{}{} },
+		C.uniffi_passbolt_ffi_fn_method_asyncpassboltclient_set_passkey_verification_preference(
+			_pointer, ffiConverterVerificationPreferenceINSTANCE.Lower(preference)),
+		// pollFn
+		func(handle C.uint64_t, continuation C.UniffiRustFutureContinuationCallback, data C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_poll_void(handle, continuation, data)
+		},
+		// freeFn
+		func(handle C.uint64_t) {
+			C.ffi_passbolt_ffi_rust_future_free_void(handle)
+		},
+	)
+
+	if err == nil {
+		return nil
+	}
+
+	return err
 }
 
 // Replace all the tags of a resource; returns its tags.
@@ -4662,6 +5064,10 @@ type passboltClientInterface interface {
 	AddFavorite(resourceID string) (Favorite, error)
 	// Add a tag to a resource, keeping its other tags; returns the resource's tags.
 	AddTagToResource(resourceID string, slug string) ([]Tag, error)
+	// Sign in to the website at `origin` with a passkey, from the
+	// `PublicKeyCredentialRequestOptionsJSON` it gave `navigator.credentials.get()`.
+	// `resource_id`: the passkey the user chose, `None` for the only one.
+	AuthenticateWithPasskey(origin string, optionsJSON string, userVerified bool, resourceID *string) (PasskeyAuthentication, error)
 	// Get the server base URL.
 	BaseURL() string
 	// Check if the session is still valid.
@@ -4710,6 +5116,10 @@ type passboltClientInterface interface {
 	// Delete a user, giving what they alone own or manage to `successor_id`, a user or a
 	// group that already has access to it.
 	DeleteUserWithTransfer(id string, successorID string) error
+	// The passkeys of the user answering the `PublicKeyCredentialRequestOptionsJSON` of the
+	// website at `origin` (`https://example.com`), for the user to choose one. Without their
+	// secrets: the secret of a passkey is never disclosed.
+	FindPasskeysForRequest(origin string, optionsJSON string) ([]ResourceView, error)
 	// Get comments for a resource.
 	GetComments(resourceID string) ([]Comment, error)
 	// Get a single folder by ID.
@@ -4769,6 +5179,17 @@ type passboltClientInterface interface {
 	MoveFolder(id string, folderID *string) error
 	// Move a resource into a folder, or to the root without one.
 	MoveResource(id string, folderID *string) error
+	// The passkey settings of the organization: enabled, the user verification policy.
+	PasskeySettings() (PasskeySettings, error)
+	// How the user chose to be verified when a website requires it; `None` until they choose.
+	PasskeyVerificationPreference() (*VerificationPreference, error)
+	// Whether the server keeps passkeys: it lists their resource type.
+	PasskeysAvailable() (bool, error)
+	// Register a new passkey with the website at `origin`, from the
+	// `PublicKeyCredentialCreationOptionsJSON` it gave `navigator.credentials.create()`, and
+	// keep it as a personal passkey resource. `user_verified`: the user was verified for it
+	// (passphrase, biometrics); `name` of the resource, by default the site name.
+	RegisterPasskey(origin string, optionsJSON string, userVerified bool, name *string) (PasskeyRegistration, error)
 	// Remove a favorite.
 	RemoveFavorite(favoriteID string) error
 	// Rename a folder.
@@ -4785,6 +5206,9 @@ type passboltClientInterface interface {
 	SavePasswordPolicies(policies PasswordPolicies) (PasswordPolicies, error)
 	// Search for users and groups (AROs) for sharing.
 	SearchAros(search string) ([]Aro, error)
+	// Choose how the user is verified when a website requires it, when the organization lets
+	// users choose (`UserChoice`); an `Api` error 403 otherwise.
+	SetPasskeyVerificationPreference(preference VerificationPreference) error
 	// Replace all the tags of a resource; returns its tags.
 	SetResourceTags(resourceID string, slugs []string) ([]Tag, error)
 	// Share a folder, and with `with_content` the sub-folders and resources the user owns.
@@ -4873,6 +5297,26 @@ func (_self *PassboltClient) AddTagToResource(resourceID string, slug string) ([
 		return _uniffiDefaultValue, _uniffiErr
 	} else {
 		return ffiConverterSequenceTagINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Sign in to the website at `origin` with a passkey, from the
+// `PublicKeyCredentialRequestOptionsJSON` it gave `navigator.credentials.get()`.
+// `resource_id`: the passkey the user chose, `None` for the only one.
+func (_self *PassboltClient) AuthenticateWithPasskey(origin string, optionsJSON string, userVerified bool, resourceID *string) (PasskeyAuthentication, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_authenticate_with_passkey(
+				_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON), ffiConverterBoolINSTANCE.Lower(userVerified), ffiConverterOptionalStringINSTANCE.Lower(resourceID), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue PasskeyAuthentication
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterPasskeyAuthenticationINSTANCE.Lift(_uniffiRV), nil
 	}
 }
 
@@ -5198,6 +5642,26 @@ func (_self *PassboltClient) DeleteUserWithTransfer(id string, successorID strin
 		return false
 	})
 	return _uniffiErr.AsError()
+}
+
+// The passkeys of the user answering the `PublicKeyCredentialRequestOptionsJSON` of the
+// website at `origin` (`https://example.com`), for the user to choose one. Without their
+// secrets: the secret of a passkey is never disclosed.
+func (_self *PassboltClient) FindPasskeysForRequest(origin string, optionsJSON string) ([]ResourceView, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_find_passkeys_for_request(
+				_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue []ResourceView
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterSequenceResourceViewINSTANCE.Lift(_uniffiRV), nil
+	}
 }
 
 // Get comments for a resource.
@@ -5683,6 +6147,79 @@ func (_self *PassboltClient) MoveResource(id string, folderID *string) error {
 	return _uniffiErr.AsError()
 }
 
+// The passkey settings of the organization: enabled, the user verification policy.
+func (_self *PassboltClient) PasskeySettings() (PasskeySettings, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_passkey_settings(
+				_pointer, _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue PasskeySettings
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterPasskeySettingsINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// How the user chose to be verified when a website requires it; `None` until they choose.
+func (_self *PassboltClient) PasskeyVerificationPreference() (*VerificationPreference, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_passkey_verification_preference(
+				_pointer, _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue *VerificationPreference
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterOptionalVerificationPreferenceINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Whether the server keeps passkeys: it lists their resource type.
+func (_self *PassboltClient) PasskeysAvailable() (bool, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) C.int8_t {
+		return C.uniffi_passbolt_ffi_fn_method_passboltclient_passkeys_available(
+			_pointer, _uniffiStatus)
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue bool
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterBoolINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+// Register a new passkey with the website at `origin`, from the
+// `PublicKeyCredentialCreationOptionsJSON` it gave `navigator.credentials.create()`, and
+// keep it as a personal passkey resource. `user_verified`: the user was verified for it
+// (passphrase, biometrics); `name` of the resource, by default the site name.
+func (_self *PassboltClient) RegisterPasskey(origin string, optionsJSON string, userVerified bool, name *string) (PasskeyRegistration, error) {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) rustBufferI {
+		return goRustBuffer{
+			inner: C.uniffi_passbolt_ffi_fn_method_passboltclient_register_passkey(
+				_pointer, ffiConverterStringINSTANCE.Lower(origin), ffiConverterStringINSTANCE.Lower(optionsJSON), ffiConverterBoolINSTANCE.Lower(userVerified), ffiConverterOptionalStringINSTANCE.Lower(name), _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue PasskeyRegistration
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return ffiConverterPasskeyRegistrationINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
 // Remove a favorite.
 func (_self *PassboltClient) RemoveFavorite(favoriteID string) error {
 	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
@@ -5819,6 +6356,19 @@ func (_self *PassboltClient) SearchAros(search string) ([]Aro, error) {
 	} else {
 		return ffiConverterSequenceAroINSTANCE.Lift(_uniffiRV), nil
 	}
+}
+
+// Choose how the user is verified when a website requires it, when the organization lets
+// users choose (`UserChoice`); an `Api` error 403 otherwise.
+func (_self *PassboltClient) SetPasskeyVerificationPreference(preference VerificationPreference) error {
+	_pointer := _self.ffiObject.incrementPointer("*PassboltClient")
+	defer _self.ffiObject.decrementPointer()
+	_, _uniffiErr := rustCallWithError[PassboltError](ffiConverterPassboltError{}, func(_uniffiStatus *C.RustCallStatus) bool {
+		C.uniffi_passbolt_ffi_fn_method_passboltclient_set_passkey_verification_preference(
+			_pointer, ffiConverterVerificationPreferenceINSTANCE.Lower(preference), _uniffiStatus)
+		return false
+	})
+	return _uniffiErr.AsError()
 }
 
 // Replace all the tags of a resource; returns its tags.
@@ -6977,6 +7527,207 @@ func (_ ffiDestroyerOwnedItem) Destroy(value OwnedItem) {
 	value.Destroy()
 }
 
+// A sign in with a passkey.
+type PasskeyAuthentication struct {
+	// The passkey resource that signed.
+	ResourceID string
+	// `AuthenticationResponseJSON`: what `navigator.credentials.get()` resolves to.
+	ResponseJSON string
+}
+
+func (r *PasskeyAuthentication) Destroy() {
+	ffiDestroyerString{}.Destroy(r.ResourceID)
+	ffiDestroyerString{}.Destroy(r.ResponseJSON)
+}
+
+type ffiConverterPasskeyAuthentication struct{}
+
+var ffiConverterPasskeyAuthenticationINSTANCE = ffiConverterPasskeyAuthentication{}
+
+func (c ffiConverterPasskeyAuthentication) Lift(rb rustBufferI) PasskeyAuthentication {
+	return liftFromRustBuffer[PasskeyAuthentication](c, rb)
+}
+
+func (c ffiConverterPasskeyAuthentication) Read(reader io.Reader) PasskeyAuthentication {
+	return PasskeyAuthentication{
+		ffiConverterStringINSTANCE.Read(reader),
+		ffiConverterStringINSTANCE.Read(reader),
+	}
+}
+
+func (c ffiConverterPasskeyAuthentication) Lower(value PasskeyAuthentication) C.RustBuffer {
+	return lowerIntoRustBuffer[PasskeyAuthentication](c, value)
+}
+
+func (c ffiConverterPasskeyAuthentication) LowerExternal(value PasskeyAuthentication) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[PasskeyAuthentication](c, value))
+}
+
+func (c ffiConverterPasskeyAuthentication) Write(writer io.Writer, value PasskeyAuthentication) {
+	ffiConverterStringINSTANCE.Write(writer, value.ResourceID)
+	ffiConverterStringINSTANCE.Write(writer, value.ResponseJSON)
+}
+
+type ffiDestroyerPasskeyAuthentication struct{}
+
+func (_ ffiDestroyerPasskeyAuthentication) Destroy(value PasskeyAuthentication) {
+	value.Destroy()
+}
+
+// What a passkey resource says of its passkey; the key itself never leaves the SDK.
+type PasskeyMetadata struct {
+	// The relying party id: the domain the passkey signs in to.
+	RpID string
+	// Unpadded base64url.
+	CredentialID string
+	// The WebAuthn `user.id`, unpadded base64url.
+	UserHandle string
+	PrfSupport bool
+}
+
+func (r *PasskeyMetadata) Destroy() {
+	ffiDestroyerString{}.Destroy(r.RpID)
+	ffiDestroyerString{}.Destroy(r.CredentialID)
+	ffiDestroyerString{}.Destroy(r.UserHandle)
+	ffiDestroyerBool{}.Destroy(r.PrfSupport)
+}
+
+type ffiConverterPasskeyMetadata struct{}
+
+var ffiConverterPasskeyMetadataINSTANCE = ffiConverterPasskeyMetadata{}
+
+func (c ffiConverterPasskeyMetadata) Lift(rb rustBufferI) PasskeyMetadata {
+	return liftFromRustBuffer[PasskeyMetadata](c, rb)
+}
+
+func (c ffiConverterPasskeyMetadata) Read(reader io.Reader) PasskeyMetadata {
+	return PasskeyMetadata{
+		ffiConverterStringINSTANCE.Read(reader),
+		ffiConverterStringINSTANCE.Read(reader),
+		ffiConverterStringINSTANCE.Read(reader),
+		ffiConverterBoolINSTANCE.Read(reader),
+	}
+}
+
+func (c ffiConverterPasskeyMetadata) Lower(value PasskeyMetadata) C.RustBuffer {
+	return lowerIntoRustBuffer[PasskeyMetadata](c, value)
+}
+
+func (c ffiConverterPasskeyMetadata) LowerExternal(value PasskeyMetadata) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[PasskeyMetadata](c, value))
+}
+
+func (c ffiConverterPasskeyMetadata) Write(writer io.Writer, value PasskeyMetadata) {
+	ffiConverterStringINSTANCE.Write(writer, value.RpID)
+	ffiConverterStringINSTANCE.Write(writer, value.CredentialID)
+	ffiConverterStringINSTANCE.Write(writer, value.UserHandle)
+	ffiConverterBoolINSTANCE.Write(writer, value.PrfSupport)
+}
+
+type ffiDestroyerPasskeyMetadata struct{}
+
+func (_ ffiDestroyerPasskeyMetadata) Destroy(value PasskeyMetadata) {
+	value.Destroy()
+}
+
+// A passkey registered with its website.
+type PasskeyRegistration struct {
+	// The passkey resource that keeps it.
+	ResourceID string
+	// `RegistrationResponseJSON`: what `navigator.credentials.create()` resolves to.
+	ResponseJSON string
+}
+
+func (r *PasskeyRegistration) Destroy() {
+	ffiDestroyerString{}.Destroy(r.ResourceID)
+	ffiDestroyerString{}.Destroy(r.ResponseJSON)
+}
+
+type ffiConverterPasskeyRegistration struct{}
+
+var ffiConverterPasskeyRegistrationINSTANCE = ffiConverterPasskeyRegistration{}
+
+func (c ffiConverterPasskeyRegistration) Lift(rb rustBufferI) PasskeyRegistration {
+	return liftFromRustBuffer[PasskeyRegistration](c, rb)
+}
+
+func (c ffiConverterPasskeyRegistration) Read(reader io.Reader) PasskeyRegistration {
+	return PasskeyRegistration{
+		ffiConverterStringINSTANCE.Read(reader),
+		ffiConverterStringINSTANCE.Read(reader),
+	}
+}
+
+func (c ffiConverterPasskeyRegistration) Lower(value PasskeyRegistration) C.RustBuffer {
+	return lowerIntoRustBuffer[PasskeyRegistration](c, value)
+}
+
+func (c ffiConverterPasskeyRegistration) LowerExternal(value PasskeyRegistration) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[PasskeyRegistration](c, value))
+}
+
+func (c ffiConverterPasskeyRegistration) Write(writer io.Writer, value PasskeyRegistration) {
+	ffiConverterStringINSTANCE.Write(writer, value.ResourceID)
+	ffiConverterStringINSTANCE.Write(writer, value.ResponseJSON)
+}
+
+type ffiDestroyerPasskeyRegistration struct{}
+
+func (_ ffiDestroyerPasskeyRegistration) Destroy(value PasskeyRegistration) {
+	value.Destroy()
+}
+
+// The passkey settings of the organization.
+type PasskeySettings struct {
+	// The server keeps passkeys.
+	Enabled                bool
+	UserVerificationPolicy UserVerificationPolicy
+	// The browser extension may answer the passkey requests of web pages.
+	InterceptionEnabled bool
+}
+
+func (r *PasskeySettings) Destroy() {
+	ffiDestroyerBool{}.Destroy(r.Enabled)
+	ffiDestroyerUserVerificationPolicy{}.Destroy(r.UserVerificationPolicy)
+	ffiDestroyerBool{}.Destroy(r.InterceptionEnabled)
+}
+
+type ffiConverterPasskeySettings struct{}
+
+var ffiConverterPasskeySettingsINSTANCE = ffiConverterPasskeySettings{}
+
+func (c ffiConverterPasskeySettings) Lift(rb rustBufferI) PasskeySettings {
+	return liftFromRustBuffer[PasskeySettings](c, rb)
+}
+
+func (c ffiConverterPasskeySettings) Read(reader io.Reader) PasskeySettings {
+	return PasskeySettings{
+		ffiConverterBoolINSTANCE.Read(reader),
+		ffiConverterUserVerificationPolicyINSTANCE.Read(reader),
+		ffiConverterBoolINSTANCE.Read(reader),
+	}
+}
+
+func (c ffiConverterPasskeySettings) Lower(value PasskeySettings) C.RustBuffer {
+	return lowerIntoRustBuffer[PasskeySettings](c, value)
+}
+
+func (c ffiConverterPasskeySettings) LowerExternal(value PasskeySettings) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[PasskeySettings](c, value))
+}
+
+func (c ffiConverterPasskeySettings) Write(writer io.Writer, value PasskeySettings) {
+	ffiConverterBoolINSTANCE.Write(writer, value.Enabled)
+	ffiConverterUserVerificationPolicyINSTANCE.Write(writer, value.UserVerificationPolicy)
+	ffiConverterBoolINSTANCE.Write(writer, value.InterceptionEnabled)
+}
+
+type ffiDestroyerPasskeySettings struct{}
+
+func (_ ffiDestroyerPasskeySettings) Destroy(value PasskeySettings) {
+	value.Destroy()
+}
+
 // How passphrases are generated; the defaults are the server's and the extension's: 9
 // lowercase words of the EFF list joined by spaces.
 type PassphraseGeneratorSettings struct {
@@ -7630,6 +8381,8 @@ type ResourceView struct {
 	SecretJSON *string
 	// Why the metadata or the secret could not be decrypted.
 	Error *string
+	// What a passkey resource says of its passkey; `None` for the other types.
+	Passkey *PasskeyMetadata
 }
 
 func (r *ResourceView) Destroy() {
@@ -7652,6 +8405,7 @@ func (r *ResourceView) Destroy() {
 	ffiDestroyerString{}.Destroy(r.MetadataJSON)
 	ffiDestroyerOptionalString{}.Destroy(r.SecretJSON)
 	ffiDestroyerOptionalString{}.Destroy(r.Error)
+	ffiDestroyerOptionalPasskeyMetadata{}.Destroy(r.Passkey)
 }
 
 type ffiConverterResourceView struct{}
@@ -7683,6 +8437,7 @@ func (c ffiConverterResourceView) Read(reader io.Reader) ResourceView {
 		ffiConverterStringINSTANCE.Read(reader),
 		ffiConverterOptionalStringINSTANCE.Read(reader),
 		ffiConverterOptionalStringINSTANCE.Read(reader),
+		ffiConverterOptionalPasskeyMetadataINSTANCE.Read(reader),
 	}
 }
 
@@ -7714,6 +8469,7 @@ func (c ffiConverterResourceView) Write(writer io.Writer, value ResourceView) {
 	ffiConverterStringINSTANCE.Write(writer, value.MetadataJSON)
 	ffiConverterOptionalStringINSTANCE.Write(writer, value.SecretJSON)
 	ffiConverterOptionalStringINSTANCE.Write(writer, value.Error)
+	ffiConverterOptionalPasskeyMetadataINSTANCE.Write(writer, value.Passkey)
 }
 
 type ffiDestroyerResourceView struct{}
@@ -8273,6 +9029,7 @@ var ErrPassboltErrorNotFound = fmt.Errorf("PassboltErrorNotFound")
 var ErrPassboltErrorConfig = fmt.Errorf("PassboltErrorConfig")
 var ErrPassboltErrorInvalidArgument = fmt.Errorf("PassboltErrorInvalidArgument")
 var ErrPassboltErrorWrongPassphrase = fmt.Errorf("PassboltErrorWrongPassphrase")
+var ErrPassboltErrorPasskey = fmt.Errorf("PassboltErrorPasskey")
 var ErrPassboltErrorOther = fmt.Errorf("PassboltErrorOther")
 
 // Variant structs
@@ -8509,6 +9266,43 @@ func (self PassboltErrorWrongPassphrase) Is(target error) bool {
 	return target == ErrPassboltErrorWrongPassphrase
 }
 
+// A passkey ceremony did not take place: `kind` says why.
+type PassboltErrorPasskey struct {
+	Kind   PasskeyErrorKind
+	Reason string
+}
+
+// A passkey ceremony did not take place: `kind` says why.
+func NewPassboltErrorPasskey(
+	kind PasskeyErrorKind,
+	reason string,
+) *PassboltError {
+	return &PassboltError{err: &PassboltErrorPasskey{
+		Kind:   kind,
+		Reason: reason}}
+}
+
+func (e PassboltErrorPasskey) destroy() {
+	ffiDestroyerPasskeyErrorKind{}.Destroy(e.Kind)
+	ffiDestroyerString{}.Destroy(e.Reason)
+}
+
+func (err PassboltErrorPasskey) Error() string {
+	return fmt.Sprint("Passkey",
+		": ",
+
+		"Kind=",
+		err.Kind,
+		", ",
+		"Reason=",
+		err.Reason,
+	)
+}
+
+func (self PassboltErrorPasskey) Is(target error) bool {
+	return target == ErrPassboltErrorPasskey
+}
+
 type PassboltErrorOther struct {
 	Reason string
 }
@@ -8591,6 +9385,11 @@ func (c ffiConverterPassboltError) Read(reader io.Reader) *PassboltError {
 			Reason: ffiConverterStringINSTANCE.Read(reader),
 		}}
 	case 9:
+		return &PassboltError{&PassboltErrorPasskey{
+			Kind:   ffiConverterPasskeyErrorKindINSTANCE.Read(reader),
+			Reason: ffiConverterStringINSTANCE.Read(reader),
+		}}
+	case 10:
 		return &PassboltError{&PassboltErrorOther{
 			Reason: ffiConverterStringINSTANCE.Read(reader),
 		}}
@@ -8626,8 +9425,12 @@ func (c ffiConverterPassboltError) Write(writer io.Writer, value *PassboltError)
 	case *PassboltErrorWrongPassphrase:
 		writeInt32(writer, 8)
 		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
-	case *PassboltErrorOther:
+	case *PassboltErrorPasskey:
 		writeInt32(writer, 9)
+		ffiConverterPasskeyErrorKindINSTANCE.Write(writer, variantValue.Kind)
+		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
+	case *PassboltErrorOther:
+		writeInt32(writer, 10)
 		ffiConverterStringINSTANCE.Write(writer, variantValue.Reason)
 	default:
 		_ = variantValue
@@ -8655,12 +9458,63 @@ func (_ ffiDestroyerPassboltError) Destroy(value *PassboltError) {
 		variantValue.destroy()
 	case PassboltErrorWrongPassphrase:
 		variantValue.destroy()
+	case PassboltErrorPasskey:
+		variantValue.destroy()
 	case PassboltErrorOther:
 		variantValue.destroy()
 	default:
 		_ = variantValue
 		panic(fmt.Sprintf("invalid error value `%v` in FfiDestroyerPassboltError.Destroy", value))
 	}
+}
+
+// Why a passkey ceremony did not take place.
+type PasskeyErrorKind uint
+
+const (
+	// The request asks for what Passbolt passkeys cannot do: let another authenticator answer.
+	PasskeyErrorKindUnsupported PasskeyErrorKind = 1
+	// The website requires a verified user: verify the user, then try again.
+	PasskeyErrorKindUserVerificationRequired PasskeyErrorKind = 2
+	// The account already has a passkey the website excludes (`InvalidStateError`).
+	PasskeyErrorKindExcluded PasskeyErrorKind = 3
+	// No passkey of the user answers the request.
+	PasskeyErrorKindNoCredential PasskeyErrorKind = 4
+	// Several passkeys answer: choose one by its resource id.
+	PasskeyErrorKindAmbiguous PasskeyErrorKind = 5
+	// The passkey does not match its resource (`NotAllowedError`).
+	PasskeyErrorKindUnavailable PasskeyErrorKind = 6
+	// The passkey may be saved, its website did not get it (`NotAllowedError`).
+	PasskeyErrorKindNotRegistered PasskeyErrorKind = 7
+)
+
+type ffiConverterPasskeyErrorKind struct{}
+
+var ffiConverterPasskeyErrorKindINSTANCE = ffiConverterPasskeyErrorKind{}
+
+func (c ffiConverterPasskeyErrorKind) Lift(rb rustBufferI) PasskeyErrorKind {
+	return liftFromRustBuffer[PasskeyErrorKind](c, rb)
+}
+
+func (c ffiConverterPasskeyErrorKind) Lower(value PasskeyErrorKind) C.RustBuffer {
+	return lowerIntoRustBuffer[PasskeyErrorKind](c, value)
+}
+
+func (c ffiConverterPasskeyErrorKind) LowerExternal(value PasskeyErrorKind) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[PasskeyErrorKind](c, value))
+}
+func (ffiConverterPasskeyErrorKind) Read(reader io.Reader) PasskeyErrorKind {
+	id := readInt32(reader)
+	return PasskeyErrorKind(id)
+}
+
+func (ffiConverterPasskeyErrorKind) Write(writer io.Writer, value PasskeyErrorKind) {
+	writeInt32(writer, int32(value))
+}
+
+type ffiDestroyerPasskeyErrorKind struct{}
+
+func (_ ffiDestroyerPasskeyErrorKind) Destroy(value PasskeyErrorKind) {
 }
 
 // The strength the extension shows for a secret.
@@ -8708,6 +9562,84 @@ func (ffiConverterStrength) Write(writer io.Writer, value Strength) {
 type ffiDestroyerStrength struct{}
 
 func (_ ffiDestroyerStrength) Destroy(value Strength) {
+}
+
+// How the organization wants the users verified when a website requires it.
+type UserVerificationPolicy uint
+
+const (
+	// The passphrase every time: also for a missing or unknown policy.
+	UserVerificationPolicyStrict UserVerificationPolicy = 1
+	// Each user chooses their `VerificationPreference`.
+	UserVerificationPolicyUserChoice UserVerificationPolicy = 2
+)
+
+type ffiConverterUserVerificationPolicy struct{}
+
+var ffiConverterUserVerificationPolicyINSTANCE = ffiConverterUserVerificationPolicy{}
+
+func (c ffiConverterUserVerificationPolicy) Lift(rb rustBufferI) UserVerificationPolicy {
+	return liftFromRustBuffer[UserVerificationPolicy](c, rb)
+}
+
+func (c ffiConverterUserVerificationPolicy) Lower(value UserVerificationPolicy) C.RustBuffer {
+	return lowerIntoRustBuffer[UserVerificationPolicy](c, value)
+}
+
+func (c ffiConverterUserVerificationPolicy) LowerExternal(value UserVerificationPolicy) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[UserVerificationPolicy](c, value))
+}
+func (ffiConverterUserVerificationPolicy) Read(reader io.Reader) UserVerificationPolicy {
+	id := readInt32(reader)
+	return UserVerificationPolicy(id)
+}
+
+func (ffiConverterUserVerificationPolicy) Write(writer io.Writer, value UserVerificationPolicy) {
+	writeInt32(writer, int32(value))
+}
+
+type ffiDestroyerUserVerificationPolicy struct{}
+
+func (_ ffiDestroyerUserVerificationPolicy) Destroy(value UserVerificationPolicy) {
+}
+
+// How a user chose to be verified when a website requires it.
+type VerificationPreference uint
+
+const (
+	// The passphrase every time.
+	VerificationPreferenceStrict VerificationPreference = 1
+	// The logged-in session verifies the user.
+	VerificationPreferenceNonStrict VerificationPreference = 2
+)
+
+type ffiConverterVerificationPreference struct{}
+
+var ffiConverterVerificationPreferenceINSTANCE = ffiConverterVerificationPreference{}
+
+func (c ffiConverterVerificationPreference) Lift(rb rustBufferI) VerificationPreference {
+	return liftFromRustBuffer[VerificationPreference](c, rb)
+}
+
+func (c ffiConverterVerificationPreference) Lower(value VerificationPreference) C.RustBuffer {
+	return lowerIntoRustBuffer[VerificationPreference](c, value)
+}
+
+func (c ffiConverterVerificationPreference) LowerExternal(value VerificationPreference) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[VerificationPreference](c, value))
+}
+func (ffiConverterVerificationPreference) Read(reader io.Reader) VerificationPreference {
+	id := readInt32(reader)
+	return VerificationPreference(id)
+}
+
+func (ffiConverterVerificationPreference) Write(writer io.Writer, value VerificationPreference) {
+	writeInt32(writer, int32(value))
+}
+
+type ffiDestroyerVerificationPreference struct{}
+
+func (_ ffiDestroyerVerificationPreference) Destroy(value VerificationPreference) {
 }
 
 // The case of the words of a passphrase.
@@ -9077,6 +10009,47 @@ func (_ ffiDestroyerOptionalGroup) Destroy(value *Group) {
 	}
 }
 
+type ffiConverterOptionalPasskeyMetadata struct{}
+
+var ffiConverterOptionalPasskeyMetadataINSTANCE = ffiConverterOptionalPasskeyMetadata{}
+
+func (c ffiConverterOptionalPasskeyMetadata) Lift(rb rustBufferI) *PasskeyMetadata {
+	return liftFromRustBuffer[*PasskeyMetadata](c, rb)
+}
+
+func (_ ffiConverterOptionalPasskeyMetadata) Read(reader io.Reader) *PasskeyMetadata {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := ffiConverterPasskeyMetadataINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c ffiConverterOptionalPasskeyMetadata) Lower(value *PasskeyMetadata) C.RustBuffer {
+	return lowerIntoRustBuffer[*PasskeyMetadata](c, value)
+}
+
+func (c ffiConverterOptionalPasskeyMetadata) LowerExternal(value *PasskeyMetadata) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[*PasskeyMetadata](c, value))
+}
+
+func (_ ffiConverterOptionalPasskeyMetadata) Write(writer io.Writer, value *PasskeyMetadata) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		ffiConverterPasskeyMetadataINSTANCE.Write(writer, *value)
+	}
+}
+
+type ffiDestroyerOptionalPasskeyMetadata struct{}
+
+func (_ ffiDestroyerOptionalPasskeyMetadata) Destroy(value *PasskeyMetadata) {
+	if value != nil {
+		ffiDestroyerPasskeyMetadata{}.Destroy(*value)
+	}
+}
+
 type ffiConverterOptionalRole struct{}
 
 var ffiConverterOptionalRoleINSTANCE = ffiConverterOptionalRole{}
@@ -9238,6 +10211,47 @@ type ffiDestroyerOptionalUserProfile struct{}
 func (_ ffiDestroyerOptionalUserProfile) Destroy(value *UserProfile) {
 	if value != nil {
 		ffiDestroyerUserProfile{}.Destroy(*value)
+	}
+}
+
+type ffiConverterOptionalVerificationPreference struct{}
+
+var ffiConverterOptionalVerificationPreferenceINSTANCE = ffiConverterOptionalVerificationPreference{}
+
+func (c ffiConverterOptionalVerificationPreference) Lift(rb rustBufferI) *VerificationPreference {
+	return liftFromRustBuffer[*VerificationPreference](c, rb)
+}
+
+func (_ ffiConverterOptionalVerificationPreference) Read(reader io.Reader) *VerificationPreference {
+	if readInt8(reader) == 0 {
+		return nil
+	}
+	temp := ffiConverterVerificationPreferenceINSTANCE.Read(reader)
+	return &temp
+}
+
+func (c ffiConverterOptionalVerificationPreference) Lower(value *VerificationPreference) C.RustBuffer {
+	return lowerIntoRustBuffer[*VerificationPreference](c, value)
+}
+
+func (c ffiConverterOptionalVerificationPreference) LowerExternal(value *VerificationPreference) externalCRustBuffer {
+	return rustBufferFromC(lowerIntoRustBuffer[*VerificationPreference](c, value))
+}
+
+func (_ ffiConverterOptionalVerificationPreference) Write(writer io.Writer, value *VerificationPreference) {
+	if value == nil {
+		writeInt8(writer, 0)
+	} else {
+		writeInt8(writer, 1)
+		ffiConverterVerificationPreferenceINSTANCE.Write(writer, *value)
+	}
+}
+
+type ffiDestroyerOptionalVerificationPreference struct{}
+
+func (_ ffiDestroyerOptionalVerificationPreference) Destroy(value *VerificationPreference) {
+	if value != nil {
+		ffiDestroyerVerificationPreference{}.Destroy(*value)
 	}
 }
 

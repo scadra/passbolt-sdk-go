@@ -2,5 +2,5 @@
 
 package passbolt
 
-// #cgo LDFLAGS: -L${SRCDIR}/lib/darwin_amd64 -lpassbolt_ffi -framework Security -framework CoreFoundation -liconv -lSystem -lc -lm
+// #cgo LDFLAGS: -L${SRCDIR}/lib/darwin_amd64 -lpassbolt_ffi -framework Security -liconv -framework CoreFoundation -lSystem -lc -lm
 import "C"
